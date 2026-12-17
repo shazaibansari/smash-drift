@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- YouTube Playables SDK: must load before any game code -->
+<script src="https://www.youtube.com/game_api/v1"></script>
+<script>import("./index-DYe5BSSz.js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Smash &amp; Drift</title>
+<style>:root{--y:#ffd23f;--o:#ff8a1f;--ink:#1b1206;--glass:#1810088c}html,body{touch-action:none;-webkit-user-select:none;user-select:none;background:#d9bb86;height:100%;margin:0;font-family:Segoe UI,system-ui,sans-serif;overflow:hidden}canvas{display:block}.hidden{display:none!important}#vignette{pointer-events:none;background:radial-gradient(#0000 55%,#3c230a59 100%);position:fixed;inset:0}.big{letter-spacing:.02em;font-family:Arial Black,Segoe UI Black,Impact,sans-serif;font-weight:900}#hud{pointer-events:none;position:fixed;inset:0}.chip{background:var(--glass);-webkit-backdrop-filter:blur(6px);color:#fff;border:1px solid #ffffff2e;border-radius:16px;padding:8px 14px;position:absolute;top:14px;box-shadow:0 6px 18px #00000040}.chip small{letter-spacing:.14em;opacity:.75;font-size:11px;font-weight:700;display:block}#scoreChip{min-width:92px;left:14px}#scoreVal{font-size:28px;line-height:1}#timeChip{text-align:center;min-width:96px;left:50%;transform:translate(-50%)}#timeVal{font-size:38px;line-height:1}#timeChip.warn{background:#be1e14b3;animation:.5s infinite alternate pulse}#cpChip{text-align:right;min-width:70px;right:14px}#cpVal{font-size:28px;line-height:1}#posChip{min-width:92px;top:84px;left:14px}#camBtn{pointer-events:auto;cursor:pointer;text-align:right;min-width:70px;font-size:18px;top:84px;right:14px}#posVal{color:var(--y);font-size:28px;line-height:1}#speed{color:#fff;text-shadow:0 2px 6px #00000073;font-size:26px;position:absolute;bottom:18px;left:50%;transform:translate(-50%)}#speed small{opacity:.8;font-size:12px}#driftLive{color:#fff;text-shadow:0 3px #7a2c00,0 4px 12px #0006;opacity:0;font-size:30px;transition:opacity .15s;position:absolute;bottom:64px;left:50%;transform:translate(-50%)}#driftLive b{color:var(--y)}#pops{pointer-events:none;height:0;position:fixed;top:20%;left:0;right:0}.pop{text-align:center;white-space:nowrap;animation:1.25s ease-out forwards rise;position:absolute;left:50%;transform:translate(-50%)}.pop .n{color:#fff;-webkit-text-stroke:2px #5a2400;text-shadow:0 4px #5a2400,0 8px 18px #00000059;font-size:46px}.pop .l{color:var(--y);letter-spacing:.16em;text-shadow:0 2px 4px #0009;font-size:16px}.pop.cp .n{color:#7dffb0;-webkit-text-stroke:2px #0b4a2a;text-shadow:0 4px #0b4a2a}.pop.drift .n{color:#ffe27a}@keyframes rise{0%{opacity:0;transform:translate(-50%,20px)scale(.6)}12%{opacity:1;transform:translate(-50%)scale(1.12)}22%{transform:translate(-50%)scale(1)}75%{opacity:1}to{opacity:0;transform:translate(-50%,-70px)scale(.95)}}@keyframes pulse{to{transform:translate(-50%)scale(1.06)}}.screen{color:#fff;text-align:center;background:linear-gradient(#140a000d,#140a008c);flex-direction:column;justify-content:center;align-items:center;gap:14px;display:flex;position:fixed;inset:0}#title{background:linear-gradient(180deg,#fff6c8 0%,var(--y) 45%,var(--o) 100%);color:#0000;filter:drop-shadow(0 5px #5a2400)drop-shadow(0 12px 22px #00000073);-webkit-background-clip:text;background-clip:text;font-size:clamp(46px,11vw,96px);line-height:.88;transform:skew(-8deg)}#title span{letter-spacing:.32em;color:#0000;font-size:.42em;display:block}.tag{background:var(--glass);letter-spacing:.2em;border:1px solid #fff3;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800}.btn{pointer-events:auto;cursor:pointer;letter-spacing:.06em;color:var(--ink);background:linear-gradient(180deg,#fff2a8,var(--y) 55%,#f5a623);border:0;border-radius:999px;padding:16px 46px;font-family:Arial Black,Segoe UI Black,sans-serif;font-size:24px;transition:transform 80ms;box-shadow:0 6px #a2560a,0 14px 24px #00000059}.btn:active{transform:translateY(4px);box-shadow:0 2px #a2560a,0 8px 14px #0000004d}.btn.ghost{color:#fff;background:#ffffff24;border:1px solid #ffffff4d;padding:12px 26px;font-size:18px;box-shadow:0 4px #00000040}#playBtn{animation:1.4s ease-in-out infinite breathe}@keyframes breathe{50%{transform:scale(1.06)}}.hintline{opacity:.85;max-width:90vw;font-size:13px;font-weight:600}#bestLine{opacity:.9;font-weight:800}#count{pointer-events:none;color:#fff;-webkit-text-stroke:4px #5a2400;text-shadow:0 8px #5a2400,0 16px 30px #0006;justify-content:center;align-items:center;font-size:150px;display:flex;position:fixed;inset:0}#count.go{color:var(--y)}.countpop{animation:.9s ease-out forwards cpop}@keyframes cpop{0%{opacity:0;transform:scale(2.2)}25%{opacity:1;transform:scale(1)}80%{opacity:1}to{opacity:0;transform:scale(.7)}}.panel{-webkit-backdrop-filter:blur(10px);background:#1c1208b8;border:1px solid #ffffff2e;border-radius:26px;min-width:min(86vw,360px);padding:22px 26px 24px;box-shadow:0 20px 50px #00000073}#resTitle{color:#fff;-webkit-text-stroke:2px #5a2400;text-shadow:0 5px #5a2400;margin:0 0 4px;font-size:44px}#resTitle.fail{color:#ff8b7a}#stars{justify-content:center;gap:10px;margin:8px 0 12px;display:flex}.star{opacity:.22;width:62px;height:62px;transition:all .35s cubic-bezier(.3,1.8,.5,1);transform:scale(.8)}.star.on{opacity:1;transform:scale(1)}.star:nth-child(2){width:76px;height:76px;margin-top:-10px}.rows{text-align:left;grid-template-columns:1fr auto;gap:6px 18px;margin:4px 6px 10px;font-size:16px;font-weight:700;display:grid}.rows .v{text-align:right;font-family:Arial Black,sans-serif}.total{border-top:1px solid #fff3;justify-content:space-between;align-items:baseline;margin:0 6px 4px;padding-top:10px;display:flex}.total .v{color:var(--y);font-size:34px}#newBest{color:#7dffb0;letter-spacing:.18em;min-height:18px;font-size:13px;font-weight:900}.btnrow{flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px;display:flex}.coin{vertical-align:-.18em;width:1.05em;height:1.05em}.coinChip{background:var(--glass);color:#fff;z-index:5;-webkit-backdrop-filter:blur(6px);border:1px solid #fff3;border-radius:999px;align-items:center;gap:8px;padding:8px 16px 8px 10px;font-size:22px;display:flex;position:fixed;top:14px;right:14px}.coinChip .coin{width:28px;height:28px}.menuBtns{flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;display:flex}.btn.teal{color:#05322d;background:linear-gradient(#5fe3d0,#1fa99a);padding:14px 30px;font-size:20px;box-shadow:0 6px #0d6b61,0 14px 24px #00000059}#nitroWrap{text-align:center;width:min(60vw,260px);position:absolute;bottom:104px;left:50%;transform:translate(-50%)}#nitroWrap small{color:#fff;letter-spacing:.2em;text-shadow:0 1px 3px #0009;font-size:11px;font-weight:900}#nitroBar{background:#0006;border:1px solid #ffffff59;border-radius:6px;height:10px;margin-top:3px;overflow:hidden}#nitroFill{background:linear-gradient(90deg,#39c6ff,#8a5cff);width:100%;height:100%;box-shadow:0 0 10px #59c8ff}#nitroWrap.on #nitroFill{background:linear-gradient(90deg,#ffb11a,#ff4d1a);box-shadow:0 0 14px #ff7a1a}#tNitro{background:#5a78ff8c;bottom:112px;right:62px}#result{justify-content:flex-start;padding:76px 0 16px;overflow:auto}.resWrap{flex-wrap:wrap;justify-content:center;align-items:stretch;gap:16px;max-width:96vw;display:flex}#coinsEarned{color:var(--y);justify-content:center;align-items:center;gap:8px;margin:2px 0 8px;font-size:26px;display:flex}.x2{pointer-events:auto;cursor:pointer;color:var(--ink);background:linear-gradient(#ffe066,#f5a623);border:0;border-radius:14px;align-items:center;gap:8px;padding:8px 16px;font-family:Arial Black,sans-serif;font-size:18px;display:inline-flex;box-shadow:0 4px #a2560a}.x2 svg{width:28px;height:28px}.x2.done{opacity:.45;pointer-events:none}.upPanel{min-width:min(92vw,420px);max-width:520px}.upPanel h3,.garage h3{letter-spacing:.04em;color:#fff;text-align:left;margin:0 0 10px;font-family:Arial Black,sans-serif;font-size:18px;font-style:italic}.upgGrid{grid-template-columns:1fr 1fr;gap:10px;display:grid}.upg{text-align:left;background:linear-gradient(#1d4a5c,#12313f);border:2px solid #3fa3c4;border-radius:14px;padding:8px}.upg-engine{border-color:#ff9a3c}.upg-armor{border-color:#7ad36b}.upg-nitro{border-color:#a07bff}.upgHead{color:#fff;align-items:center;gap:8px;display:flex}.upgIcon svg{color:#ffd23f;width:30px;height:30px}.upg-grip .upgIcon svg{color:#9fe3ff}.upg-armor .upgIcon svg{color:#8be07c}.upg-nitro .upgIcon svg{color:#c4a8ff}.upgName{letter-spacing:.08em;opacity:.95;flex:1;font-size:11px;font-weight:900;line-height:1.1}.upgName b{letter-spacing:0;font-family:Arial Black,sans-serif;font-size:17px;display:block}.upgLvl{color:var(--y);font-family:Arial Black,sans-serif;font-size:15px}.upgPips{gap:3px;margin:6px 0;display:flex}.upgPips i{background:#ffffff26;border-radius:3px;flex:1;height:5px}.upgPips i.on{background:var(--y)}.upgBtns{gap:6px;display:flex}.upgBtns button{pointer-events:auto;cursor:pointer;border:0;border-radius:10px;justify-content:center;align-items:center;gap:6px;padding:7px 8px;font-family:Arial Black,sans-serif;font-size:16px;display:flex}.buy{color:#fff;text-shadow:0 1px 2px #0006;background:linear-gradient(#3ee0c3,#1aa58f);flex:1;box-shadow:0 3px #0d6b61}.buy.poor{filter:grayscale(.7)brightness(.8)}.adb{background:linear-gradient(#3ee0c3,#1aa58f);width:44px;box-shadow:0 3px #0d6b61}.adb svg{width:26px;height:26px}.maxed{text-align:center;color:var(--y);flex:1;padding:7px;font-family:Arial Black,sans-serif}.shake{animation:.35s shk}@keyframes shk{25%{transform:translate(-5px)}75%{transform:translate(5px)}}#garage{justify-content:flex-start;padding:70px 0 24px;overflow:auto}.garage{width:min(96vw,980px)}.garageTop{justify-content:space-between;align-items:center;margin-bottom:12px;display:flex}.carGrid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px;display:grid}.carCard{text-align:left;color:#fff;background:#1c1208e0;border:2px solid #ffffff26;border-radius:18px;padding:12px}.carCard.sel{border-color:var(--y);box-shadow:0 0 0 2px #ffd23f59,0 10px 24px #00000059}.truckPic{width:100%;height:auto}.carName{margin-top:4px;font-family:Arial Black,sans-serif;font-size:17px}.carBlurb{opacity:.75;margin-bottom:8px;font-size:12px}.sbar{letter-spacing:.12em;align-items:center;gap:8px;margin:3px 0;font-size:10px;font-weight:900;display:flex}.sbar span{width:46px}.sbar i{background:#ffffff26;border-radius:4px;flex:1;height:6px;overflow:hidden}.sbar b{background:var(--y);height:100%;display:block}.carBtn{cursor:pointer;background:linear-gradient(180deg,#fff2a8,var(--y));width:100%;color:var(--ink);border:0;border-radius:12px;justify-content:center;align-items:center;gap:6px;margin-top:10px;padding:9px;font-family:Arial Black,sans-serif;font-size:16px;display:flex;box-shadow:0 3px #a2560a}.carBtn.selected{color:var(--y);box-shadow:none;cursor:default;background:#ffffff1f}.carBtn.buyCar.poor{filter:grayscale(.7)brightness(.8)}#adOverlay{color:#fff;z-index:50;background:#000000d9;flex-direction:column;justify-content:center;align-items:center;gap:14px;display:flex;position:fixed;inset:0}#adOverlay .adBox{text-align:center;width:min(80vw,360px)}#adOverlay .adTag{color:#111;letter-spacing:.1em;background:#ffd23f;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:900;display:inline-block}#adTrack{background:#fff3;border-radius:4px;height:8px;margin-top:12px;overflow:hidden}#adBar{background:#ffd23f;width:0;height:100%}#loading{z-index:60;background:radial-gradient(#e9c88f,#a87a45);flex-direction:column;justify-content:center;align-items:center;gap:18px;display:flex;position:fixed;inset:0}#loading .lt{color:#fff;-webkit-text-stroke:2px #5a2400;text-shadow:0 5px #5a2400;text-align:center;font-size:clamp(40px,10vw,80px);line-height:.9;transform:skew(-8deg)}#loading .spin{border:5px solid #ffffff4d;border-top-color:#fff;border-radius:50%;width:44px;height:44px;animation:.8s linear infinite sp}#loading small{color:#fff;letter-spacing:.2em;font-weight:800}@keyframes sp{to{transform:rotate(360deg)}}#levels{justify-content:flex-start;padding:70px 0 24px;overflow:auto}.levelsBox{width:min(96vw,720px)}.levelsBox h3{color:#fff;text-align:left;margin:0 0 10px;font-size:26px}#envTabs{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;display:grid}.envTab{color:#fff;cursor:pointer;background:#1c1208cc;border:2px solid #fff3;border-radius:14px;padding:10px 6px;font-family:Arial Black,sans-serif;font-size:15px}.envTab small{opacity:.7;margin-top:2px;font-family:Segoe UI,sans-serif;font-size:11px;font-weight:700;display:block}.envTab.on{border-color:var(--y);color:var(--y);background:linear-gradient(#5b3a12,#3a2408)}#lvGrid{grid-template-columns:repeat(5,1fr);gap:10px;display:grid}.lvCell{aspect-ratio:1;cursor:pointer;color:var(--ink);background:linear-gradient(#ffe066,#f5a623);border:0;border-radius:16px;flex-direction:column;justify-content:center;align-items:center;gap:4px;display:flex;box-shadow:0 5px #a2560a}.lvCell.cur{outline-offset:2px;outline:3px solid #fff}.lvCell.locked{color:#fff;background:#281e14d9;box-shadow:0 5px #0006}.lvNum{font-family:Arial Black,sans-serif;font-size:clamp(20px,5vw,30px)}.lvStars i{color:#00000040;font-size:15px;font-style:normal}.lvStars i.on{color:#fff;text-shadow:0 1px 2px #00000080}.lvCell.locked .lvStars{display:none}#nextBtn.locked{opacity:.45}#revive{background:#00000080}.reviveBox{text-align:center;flex-direction:column;align-items:center;gap:12px;display:flex}#reviveTitle{color:#ff8b7a;-webkit-text-stroke:2px #5a2400;text-shadow:0 5px #5a2400;font-size:44px}#reviveBtn{padding:14px 24px;font-size:24px}#reviveCount{color:#fff;font-size:54px}#tutorial{pointer-events:none;z-index:8;position:fixed;inset:0}.tutSide{color:#fff;text-shadow:0 4px 14px #00000080;font-size:80px;animation:1s ease-in-out infinite tut;position:absolute;top:45%}.tutL{left:6%}.tutR{animation-delay:.5s;right:6%}@keyframes tut{50%{opacity:.6;transform:scale(1.25)}}.tutKeys{gap:8px;display:flex;position:absolute;bottom:150px;left:50%;transform:translate(-50%)}.tutKeys span{color:#222;background:#ffffffeb;border-radius:10px;padding:10px 14px;font-size:20px;animation:1.2s ease-in-out infinite tut;box-shadow:0 4px #00000059}.tutKeys span.wide{padding:13px 14px;font-size:14px}@media (pointer:coarse){.tutKeys{display:none}}#touch{pointer-events:none;height:150px;position:fixed;inset:auto 0 0}.tb{color:#fff;pointer-events:auto;-webkit-backdrop-filter:blur(4px);background:#140c0473;border:2px solid #ffffff59;border-radius:50%;justify-content:center;align-items:center;width:78px;height:78px;font-size:30px;display:flex;position:absolute;bottom:22px}.tb.on{color:var(--ink);background:#ffd23fbf}.tb small{letter-spacing:.08em;font-size:12px;font-weight:900}#tLeft{left:18px}#tRight{left:108px}#tBrake{right:108px}#tDrift{background:#ff8a1f8c;right:18px}</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="loading"><div class="lt big">SMASH<br>&amp; DRIFT</div><div class="spin"></div><small id="loadingTxt">LOADING</small></div>
+
+<div id="hud" class="hidden">
+  <div class="chip big" id="scoreChip"><small>SCORE</small><span id="scoreVal">0</span></div>
+  <div class="chip big" id="timeChip"><small>TIME</small><span id="timeVal">0</span></div>
+  <div class="chip big" id="cpChip"><small>GATES</small><span id="cpVal">0/0</span></div>
+  <button class="chip big" id="camBtn"><small>VIEW</small>TOP</button>
+  <div class="chip big" id="posChip"><small>POSITION</small><span id="posVal">1ST</span></div>
+  <div id="driftLive" class="big">DRIFT <b id="driftVal">0</b></div>
+  <div id="nitroWrap"><small>NITRO · SHIFT</small><div id="nitroBar"><div id="nitroFill"></div></div></div>
+  <div id="speed" class="big">0 <small>km/h</small></div>
+</div>
+<div id="pops" class="big"></div>
+<div id="count" class="big"></div>
+
+<div class="coinChip big hidden" id="coinChip"><svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc62e" stroke="#b77400" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#e8a000" stroke-width="1.5"/></svg><span class="coinVal">0</span></div>
+
+<div id="menu" class="screen hidden">
+  <div class="tag" id="levelTag">LEVEL 1 · DESERT RUN</div>
+  <div id="title" class="big">SMASH<br>&amp; DRIFT<span>OFF-ROAD</span></div>
+  <div id="bestLine">BEST: 0</div>
+  <div class="menuBtns"><button class="btn" id="playBtn">PLAY</button></div>
+  <div class="menuBtns"><button class="btn teal" id="endlessBtn">ENDLESS</button><button class="btn teal" id="levelsBtn">LEVELS</button><button class="btn teal" id="garageBtn">GARAGE</button></div>
+  <div class="hintline">Pass every gate before time runs out · smash huts, fences &amp; crates · drift for points</div>
+  <div class="hintline" id="keysLine">W / ↑ drive · A D / ← → steer · Space drift · Shift nitro · S brake · C camera</div>
+</div>
+
+<div id="result" class="screen hidden">
+  <div class="resWrap">
+  <div class="panel">
+    <div class="tag" id="resLevel" style="display:inline-block;margin-bottom:6px">LEVEL 1</div>
+    <div id="resTitle" class="big">FINISH!</div>
+    <div id="stars">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9 5.6 21.4 7 14.3 1.7 9.3l7.2-.9z" fill="#ffd23f" stroke="#7a3d00" stroke-width="1.3"/></svg>
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9 5.6 21.4 7 14.3 1.7 9.3l7.2-.9z" fill="#ffd23f" stroke="#7a3d00" stroke-width="1.3"/></svg>
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9 5.6 21.4 7 14.3 1.7 9.3l7.2-.9z" fill="#ffd23f" stroke="#7a3d00" stroke-width="1.3"/></svg>
+    </div>
+    <div class="rows">
+      <span>Position</span><span class="v" id="rPos">0</span>
+      <span>Smash</span><span class="v" id="rSmash">0</span>
+      <span>Drift</span><span class="v" id="rDrift">0</span>
+      <span>Time bonus</span><span class="v" id="rTime">0</span>
+    </div>
+    <div class="total big"><span>TOTAL</span><span class="v" id="rTotal">0</span></div>
+    <div id="newBest"></div>
+    <div id="coinsEarned" class="big">+<svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc62e" stroke="#b77400" stroke-width="2"/></svg><span id="coinsVal">0</span></div>
+    <button class="x2" id="x2Btn"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#1b2a4a"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>x2 COINS <small style="font-size:10px">AD</small></button>
+    <div class="btnrow">
+      <button class="btn" id="retryBtn">RETRY</button>
+      <button class="btn ghost" id="nextBtn">NEXT LEVEL ›</button>
+    </div>
+  </div>
+  <div class="panel upPanel">
+    <h3>UPGRADE YOUR TRUCK · <span id="garageCarName">DESERT PICKUP</span></h3>
+    <div class="upgGrid"></div>
+    <div class="btnrow"><button class="btn ghost" id="resGarageBtn">MY TRUCKS</button><button class="btn ghost" id="resLevelsBtn">LEVELS</button></div>
+  </div>
+  </div>
+</div>
+
+<div id="garage" class="screen hidden">
+  <div class="garage">
+    <div class="garageTop"><button class="btn ghost" id="garageBack">‹ BACK</button><button class="x2" id="freeCoinsBtn"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#1b2a4a"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>FREE +150 <small style="font-size:10px">AD</small></button></div>
+    <h3>MY TRUCKS</h3>
+    <div class="carGrid"></div>
+    <div class="panel upPanel" style="max-width:none"><h3>UPGRADES</h3><div class="upgGrid"></div></div>
+  </div>
+</div>
+
+<div id="levels" class="screen hidden">
+  <div class="levelsBox">
+    <div class="garageTop"><button class="btn ghost" id="levelsBack">‹ BACK</button></div>
+    <h3 class="big">SELECT LEVEL</h3>
+    <div id="envTabs"></div>
+    <div id="lvGrid"></div>
+  </div>
+</div>
+
+<div id="revive" class="screen hidden">
+  <div class="panel reviveBox">
+    <div class="big" id="reviveTitle">TIME UP!</div>
+    <button class="x2 big" id="reviveBtn"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#1b2a4a"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>CONTINUE <span id="reviveSec">+10s</span></button>
+    <div id="reviveCount" class="big">6</div>
+    <button class="btn ghost" id="reviveSkip">NO THANKS</button>
+  </div>
+</div>
+
+<div id="tutorial" class="hidden" aria-hidden="true">
+  <div class="tutSide tutL">◀</div><div class="tutSide tutR">▶</div>
+  <div class="tutKeys big"><span>W</span><span>A</span><span>D</span><span class="wide">SPACE</span><span class="wide">SHIFT</span></div>
+</div>
+
+<div id="adOverlay" class="hidden"><div class="adBox"><span class="adTag">AD</span><h2 class="big" style="margin:10px 0 4px">REWARDED AD</h2><div id="adTxt">Ad plays here on YouTube</div><div id="adTrack"><div id="adBar"></div></div></div></div>
+
+<div id="touch" class="hidden">
+  <div class="tb" id="tLeft">◀</div><div class="tb" id="tRight">▶</div>
+  <div class="tb" id="tBrake"><small>BRAKE</small></div><div class="tb" id="tDrift"><small>DRIFT</small></div><div class="tb" id="tNitro"><small>NITRO</small></div>
+</div>
+
+</body>
+</html>
